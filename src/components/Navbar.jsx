@@ -40,41 +40,90 @@ export default function Navbar() {
       }}
     >
       <div style={{ maxWidth: 1200, margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 72 }}>
-        <motion.a href="#" onClick={e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} whileHover={{ scale: 1.05 }} style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: 'white' }}>
-          <div style={{ width: 36, height: 36, borderRadius: 8, background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Syne', sans-serif", fontWeight: 800, fontSize: 16 }}>H</div>
-          <span style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: 18, letterSpacing: '-0.02em' }}>Harish<span style={{ color: '#60a5fa' }}>.</span></span>
+        
+        {/* Logo */}
+        <motion.a 
+          href="#" 
+          onClick={e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }} 
+          whileHover={{ scale: 1.05 }} 
+          style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: 'white' }}
+        >
+          <div style={{ width: 36, height: 36, borderRadius: 8, background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800 }}>
+            H
+          </div>
+          <span style={{ fontWeight: 700, fontSize: 18 }}>
+            Harish<span style={{ color: '#60a5fa' }}>.</span>
+          </span>
         </motion.a>
 
+        {/* Desktop Nav */}
         <div className="desktop-nav" style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
           {links.map(link => (
-            <motion.button key={link.href} onClick={() => handleClick(link.href)} whileHover={{ color: '#60a5fa' }} style={{ background: 'none', border: 'none', cursor: 'pointer', color: active === link.href ? '#60a5fa' : '#94a3b8', fontFamily: "'Space Grotesk', sans-serif", fontSize: 14, fontWeight: 500, padding: '8px 16px', borderRadius: 6, transition: 'color 0.2s' }}>
+            <motion.button
+              key={link.href}
+              onClick={() => handleClick(link.href)}
+              whileHover={{ color: '#60a5fa' }}
+              style={{
+                background: 'none',
+                border: 'none',
+                cursor: 'pointer',
+                color: active === link.href ? '#60a5fa' : '#94a3b8',
+                fontSize: 14,
+                padding: '8px 16px'
+              }}
+            >
               {link.label}
             </motion.button>
           ))}
-          <motion.a href="#" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }} style={{ marginLeft: 8, padding: '9px 20px', background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)', color: 'white', borderRadius: 7, textDecoration: 'none', fontSize: 14, fontWeight: 600, fontFamily: "'Space Grotesk', sans-serif" }}>
+
+          {/* ✅ RESUME BUTTON FIXED */}
+          <motion.a
+            href="https://drive.google.com/file/d/1zySc04rqU-OvquEqKLvyypoIpEcFdXdZ/view?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.97 }}
+            style={{
+              marginLeft: 8,
+              padding: '9px 20px',
+              background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)',
+              color: 'white',
+              borderRadius: 7,
+              textDecoration: 'none',
+              fontSize: 14,
+              fontWeight: 600
+            }}
+          >
             Resume ↓
           </motion.a>
         </div>
 
-        <button className="hamburger" onClick={() => setMenuOpen(!menuOpen)} style={{ display: 'none', background: 'none', border: 'none', cursor: 'pointer', padding: 8, flexDirection: 'column', gap: 5 }}>
-          <div style={{ width: 22, height: 2, background: 'white', borderRadius: 1, transition: 'all 0.3s', transform: menuOpen ? 'rotate(45deg) translateY(7px)' : 'none' }} />
-          <div style={{ width: 22, height: 2, background: 'white', borderRadius: 1, opacity: menuOpen ? 0 : 1, transition: 'opacity 0.3s' }} />
-          <div style={{ width: 22, height: 2, background: 'white', borderRadius: 1, transition: 'all 0.3s', transform: menuOpen ? 'rotate(-45deg) translateY(-7px)' : 'none' }} />
+        {/* Mobile Button */}
+        <button
+          className="hamburger"
+          onClick={() => setMenuOpen(!menuOpen)}
+          style={{ display: 'none' }}
+        >
+          ☰
         </button>
       </div>
 
+      {/* Mobile Menu */}
       <AnimatePresence>
         {menuOpen && (
-          <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} style={{ background: 'rgba(5,5,8,0.97)', backdropFilter: 'blur(24px)', borderTop: '1px solid rgba(255,255,255,0.06)', paddingBottom: 20 }}>
-            {links.map((link, i) => (
-              <motion.button key={link.href} initial={{ x: -20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: i * 0.05 }} onClick={() => handleClick(link.href)} style={{ display: 'block', width: '100%', textAlign: 'left', background: 'none', border: 'none', cursor: 'pointer', color: '#94a3b8', fontSize: 16, fontWeight: 500, fontFamily: "'Space Grotesk', sans-serif", padding: '14px 24px', borderBottom: '1px solid rgba(255,255,255,0.04)' }}>
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+          >
+            {links.map(link => (
+              <button key={link.href} onClick={() => handleClick(link.href)}>
                 {link.label}
-              </motion.button>
+              </button>
             ))}
           </motion.div>
         )}
       </AnimatePresence>
-      <style>{`@media(max-width:768px){.desktop-nav{display:none!important}.hamburger{display:flex!important}}`}</style>
     </motion.nav>
   );
 }
